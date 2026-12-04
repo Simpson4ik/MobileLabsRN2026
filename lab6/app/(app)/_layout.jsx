@@ -27,6 +27,8 @@ export default function AppLayout() {
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="edit-profile" options={{ title: "Редагування профілю" }} />
+      <Stack.Screen name="delete-account" options={{ presentation: "modal", title: "Видалення акаунта" }} />
     </Stack>
   );
 }
