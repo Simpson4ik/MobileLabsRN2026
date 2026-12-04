@@ -1,10 +1,11 @@
-import { Stack } from "expo-router";
+import { Slot } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 import { colors, spacing } from "@/constants/theme";
 import { isFirebaseConfigured } from "@/config/firebase";
+import { AuthProvider } from "@/context/AuthContext";
 
 function MissingConfig() {
   return (
@@ -23,9 +24,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       {isFirebaseConfigured ? (
-        <View style={styles.flex}>
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }} />
-        </View>
+        <AuthProvider>
+          <Slot />
+        </AuthProvider>
       ) : (
         <MissingConfig />
       )}
@@ -34,9 +35,6 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-  },
   screen: {
     flex: 1,
     justifyContent: "center",
