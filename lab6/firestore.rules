@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidProfile(data) {
+      return data.keys().hasOnly(['email', 'name', 'age', 'city', 'createdAt', 'updatedAt'])
+        && data.email == request.auth.token.email
+        && data.name is string && data.name.size() <= 50
+        && data.city is string && data.city.size() <= 60
+        && (data.age == null || (data.age is int && data.age >= 1 && data.age <= 120));
+    }
+
+    // Користувач читає, створює, змінює й видаляє лише власний документ users/{uid}
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidProfile(request.resource.data);
+    }
+
+    // Усе інше заборонено
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
