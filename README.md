@@ -9,3 +9,4 @@
 3. [Lab 3 — Адмін-панель: навігація, модальні вікна, VirtualizedList](lab3/)
 4. [Lab 4 — Clicker: опрацювання жестів користувача](lab4/)
 5. [Lab 5 — Файловий менеджер: expo-file-system](lab5/)
+6. [Lab 6 — Firebase Authentication та Cloud Firestore](lab6/)
